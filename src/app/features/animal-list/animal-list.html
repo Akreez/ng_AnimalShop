@@ -1,0 +1,43 @@
+    <div class="row my-2">
+        <div class="col">
+            <input type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon1" readonly>
+        </div>
+        <div class="col">
+              <input type="text" class="form-control" [(ngModel)]="newAnimal.name" aria-label="Username" aria-describedby="basic-addon1">
+        </div>
+        <div class="col">
+              <input type="text" class="form-control" [(ngModel)]="newAnimal.type" aria-label="Username" aria-describedby="basic-addon1">
+        </div>
+        <div class="col">
+              <input type="text" class="form-control" [(ngModel)]="newAnimal.price" aria-label="Username" aria-describedby="basic-addon1">
+        </div>
+        <div class="col">
+            <button type="button" (click)="postAnimal()" class="btn btn-primary">Hozzáadás</button>
+        </div>
+    </div>
+
+@if(!loading() && allatok().length>0){
+@for (a of allatok(); track a.id){
+    <div class="row my-2">
+        <div class="col">
+              <input type="text" class="form-control" [(ngModel)]="a.id" aria-label="Username" aria-describedby="basic-addon1">
+        </div>
+        <div class="col">
+              <input type="text" class="form-control" [(ngModel)]="a.name" aria-label="Username" aria-describedby="basic-addon1">
+        </div>
+        <div class="col">
+              <input type="text" class="form-control" [(ngModel)]="a.type" aria-label="Username" aria-describedby="basic-addon1">
+        </div>
+        <div class="col">
+              <input type="text" class="form-control" [(ngModel)]="a.price" aria-label="Username" aria-describedby="basic-addon1">
+        </div>
+        
+        <div class="col">
+            <button type="button" (click)="putAnimal(a)" class="btn btn-primary">Módosít</button>
+        </div>
+        <div class="col">
+            <button type="button" (click)="deleteAnimal(a)" class="btn btn-danger">Törlés</button>
+        </div>
+    </div>
+    }
+}
